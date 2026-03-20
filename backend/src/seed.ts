@@ -8,9 +8,9 @@ async function seed() {
     console.log('🌱 Seeding database...\n');
 
     // Create demo users
-    const guest1 = UserModel.create('Alice Guest', '+91 9876543210', 'guest');
-    const guest2 = UserModel.create('Bob Guest', '+91 9876543211', 'guest');
-    const host1 = UserModel.create('Charlie Host', '+91 9876543212', 'host');
+    const guest1: any = await UserModel.create('Alice Guest', '+91 9876543210', 'guest');
+    const guest2: any = await UserModel.create('Bob Guest', '+91 9876543211', 'guest');
+    const host1: any = await UserModel.create('Charlie Host', '+91 9876543212', 'host');
 
     console.log('✅ Created users:');
     console.log(`   Guest 1: ${guest1.name} (${guest1.id})`);
@@ -18,12 +18,12 @@ async function seed() {
     console.log(`   Host 1:  ${host1.name} (${host1.id})`);
 
     // Create demo event
-    const event1 = EventModel.create('Annual Gala 2026', '2026-04-15T18:00:00Z');
+    const event1: any = await EventModel.create('Annual Gala 2026', '2026-04-15T18:00:00Z');
     console.log(`\n✅ Created event: ${event1.event_name} (${event1.id})`);
 
     // Create demo gifts
-    const gift1 = GiftModel.create(event1.id, guest1.id, `GIFT-${uuidv4()}`);
-    const gift2 = GiftModel.create(event1.id, guest2.id, `GIFT-${uuidv4()}`);
+    const gift1: any = await GiftModel.create(event1.id, guest1.id, `GIFT-${uuidv4()}`);
+    const gift2: any = await GiftModel.create(event1.id, guest2.id, `GIFT-${uuidv4()}`);
 
     console.log('\n✅ Created gifts:');
     console.log(`   Gift 1: ${gift1.id} -> ${guest1.name} [${gift1.qr_token}]`);
@@ -36,6 +36,11 @@ async function seed() {
     console.log(`   Event ID:  ${event1.id}`);
     console.log(`   Gift ID:   ${gift1.id}`);
     console.log(`   QR Token:  ${gift1.qr_token}`);
+    
+    process.exit(0);
 }
 
-seed().catch(console.error);
+seed().catch((error) => {
+    console.error('❌ Seeding failed:', error);
+    process.exit(1);
+});
